@@ -340,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
         worksGrid.innerHTML = '';
 
         if (!works || works.length === 0) {
-            worksGrid.innerHTML = '<p class="search-no-results">Nessun progetto disponibile.</p>';
+            worksGrid.innerHTML = '<p class="search-no-results">No projects available.</p>';
             return;
         }
 
@@ -355,13 +355,14 @@ document.addEventListener('DOMContentLoaded', () => {
             // Make card interactive and accessible (§5)
             card.setAttribute('role', 'button');
             card.setAttribute('tabindex', '0');
-            card.setAttribute('aria-label', `${work.title} (${getWorkDate(work)})`);
+            card.setAttribute('aria-label', `${work.title} - ${getWorkDate(work)}`);
 
             card.innerHTML = `
                 <div class="work-cover-wrapper">
                     <img src="${work.coverUrl || 'asset/pics/Brassage.jpg'}" alt="${work.title}" class="work-cover-img" loading="lazy">
                     <div class="work-card-hover-overlay">
-                        <span class="work-card-hover-title">${work.title} (${getWorkDate(work)})</span>
+                        <span class="work-card-hover-title">${work.title}</span>
+                        <span class="work-card-hover-year">${getWorkDate(work)}</span>
                     </div>
                 </div>
             `;
@@ -426,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     </div>
                     ${work.link ? `
                     <a href="${work.link}" target="_blank" rel="noopener noreferrer" class="work-detail-action-link">
-                        Ascolta / Vedi progetto →
+                        Listen / View project →
                     </a>` : ''}
                 </div>
             </div>
@@ -562,7 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Render Results
         if (matches.length === 0) {
-            searchResults.innerHTML = '<div class="search-no-results">Nessun risultato trovato</div>';
+            searchResults.innerHTML = '<div class="search-no-results">No results found</div>';
             return;
         }
 
@@ -615,13 +616,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (formStatus) {
                 formStatus.style.display = 'block';
-                formStatus.textContent = 'Invio messaggio in corso...';
+                formStatus.textContent = 'Sending message...';
             }
 
             // Simulate submission
             setTimeout(() => {
                 if (formStatus) {
-                    formStatus.textContent = '✓ Grazie! Il tuo messaggio è stato inviato a Bilecolar.';
+                    formStatus.textContent = '✓ Thank you! Your message has been sent to bilecolar.';
                 }
                 contactForm.reset();
                 if (submitBtn) submitBtn.disabled = false;

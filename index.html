@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -52,7 +52,7 @@
                 <a href="#contacts" class="nav-link home-text-blend">Contacts</a>
 
                 <button type="button" class="search-trigger-btn home-text-blend" id="search-trigger-btn"
-                    aria-label="Cerca">
+                    aria-label="Search">
                     <svg class="search-icon-svg" viewBox="0 0 24 24">
                         <circle cx="11" cy="11" r="7"></circle>
                         <line x1="16.5" y1="16.5" x2="22" y2="22"></line>
@@ -61,7 +61,7 @@
             </nav>
 
             <!-- Mobile Hamburger Button -->
-            <button type="button" class="hamburger-btn home-text-blend" id="hamburger-btn" aria-label="Menu Mobile">
+            <button type="button" class="hamburger-btn home-text-blend" id="hamburger-btn" aria-label="Mobile Menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -90,7 +90,7 @@
 
     <!-- 4. WORKS FULLSCREEN OVERLAY (Desktop & Mobile trigger) -->
     <div class="fullscreen-overlay" id="works-overlay">
-        <button type="button" class="overlay-close-btn" data-action="close-overlay" aria-label="Chiudi">
+        <button type="button" class="overlay-close-btn" data-action="close-overlay" aria-label="Close">
             <span></span>
             <span></span>
             <span></span>
@@ -104,7 +104,7 @@
 
     <!-- 5. MOBILE MENU FULLSCREEN OVERLAY -->
     <div class="fullscreen-overlay" id="mobile-menu-overlay">
-        <button type="button" class="overlay-close-btn" data-action="close-overlay" aria-label="Chiudi">
+        <button type="button" class="overlay-close-btn" data-action="close-overlay" aria-label="Close">
             <span></span>
             <span></span>
             <span></span>
@@ -122,8 +122,8 @@
     <div class="search-modal-overlay" id="search-modal">
         <div class="search-box-container">
             <input type="text" id="search-input" class="search-input-field"
-                placeholder="Cerca nel portfolio (titoli, progetti, bio)..." autocomplete="off">
-            <button type="button" class="search-close-btn" id="search-close-btn" aria-label="Chiudi ricerca">✕</button>
+                placeholder="Search in portfolio (titles, projects, bio)..." autocomplete="off">
+            <button type="button" class="search-close-btn" id="search-close-btn" aria-label="Close search">✕</button>
             <div class="search-results-dropdown" id="search-results"></div>
         </div>
     </div>
@@ -144,9 +144,24 @@
                 </div>
                 <div class="about-text-content" id="bio-text-container">
                     <p class="about-bio-paragraph">
-                        Bruno Cusumano, in arte bilecolar, è un Sound Designer e Music Producer la cui ricerca esplora i
-                        territori dell'acustica spaziale, del sound design sperimentale per arti visive e della
-                        composizione acusmatica.
+                        Bruno Cusumano (bilecolar) is a composer, sound designer, and 
+                        sound artist working in the field of acousmatic music and 
+                        electronic sound research. He is currently pursuing a master's 
+                        degree in Sound Design at the Bologna Conservatory, following his 
+                        degree in Electronic Music. 
+                        He has worked as a producer and sound engineer at the record 
+                        label No Face Studio. 
+                        His compositions have been featured at experimental music 
+                        festivals and acousmatic concerts in venues such as Tempo 
+                        Reale, Napoli Totale Elettronica, ROBOT Festival and Suonoforma.
+                        Deeply focused on the exploration of timbral possibilities, he 
+                        shapes his personal sound through processed field recordings, 
+                        digital synthesis, and generative algorithms. He's currently working 
+                        on new sonic possibilities in the field of sound art, with a particular 
+                        focus on the representation of precise virtual environments that 
+                        reflect inaccessible real ecosystems, to make experimental sound 
+                        documentaries on the conservation issues geographical areas and 
+                        social hardships.
                     </p>
                 </div>
             </div>
@@ -292,8 +307,7 @@
             <div class="contacts-wrapper">
                 <div class="contacts-info">
                     <p class="contact-text-intro">
-                        Disponibile per collaborazioni in progetti di Sound Design, performance Audio/Video, colonne
-                        sonore e produzioni musicali.
+                        To enquire about performances, exhibitions, commissions, to request performance materials
                     </p>
                     <div class="contact-links-list">
                         <a href="mailto:brunocusumano27@gmail.com" class="contact-item-row">
@@ -321,29 +335,29 @@
                 <!-- Collaboration Request Form -->
                 <form id="contact-form" class="contact-form">
                     <div class="form-group">
-                        <label for="name" class="form-label">Nome / Organizzazione</label>
-                        <input type="text" id="name" name="name" class="form-input" required placeholder="Il tuo nome">
+                        <label for="name" class="form-label">Name / Organization</label>
+                        <input type="text" id="name" name="name" class="form-input" required placeholder="Your name">
                     </div>
                     <div class="form-group">
-                        <label for="email" class="form-label">Email di Contatto</label>
+                        <label for="email" class="form-label">Contact Email</label>
                         <input type="email" id="email" name="email" class="form-input" required
-                            placeholder="latuaemail@esempio.com">
+                            placeholder="yourname@example.com">
                     </div>
                     <div class="form-group">
-                        <label for="project-type" class="form-label">Tipologia di Progetto</label>
+                        <label for="project-type" class="form-label">Project Type</label>
                         <select id="project-type" name="project_type" class="form-select">
-                            <option value="sound_design">Sound Design / Composizione</option>
-                            <option value="av_performance">Performance Audio / Video</option>
-                            <option value="release">Release / Produzione Discografica</option>
-                            <option value="other">Altro</option>
+                            <option value="sound_design">Sound Design / Composition</option>
+                            <option value="av_performance">Audio / Visual Performance</option>
+                            <option value="release">Release / Record Production</option>
+                            <option value="other">Other</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="message" class="form-label">Messaggio</label>
+                        <label for="message" class="form-label">Message</label>
                         <textarea id="message" name="message" class="form-textarea" required
-                            placeholder="Descrivi brevemente la tua richiesta o idea di collaborazione..."></textarea>
+                            placeholder="Briefly describe your request or collaboration idea..."></textarea>
                     </div>
-                    <button type="submit" class="submit-btn">Invia Richiesta</button>
+                    <button type="submit" class="submit-btn">Send Request</button>
                     <div id="form-status" class="form-status-msg"></div>
                 </form>
             </div>

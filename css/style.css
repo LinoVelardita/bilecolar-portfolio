@@ -755,9 +755,10 @@ body:not(.is-homepage) .section-headline {
 
 .works-collection-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-    gap: 3.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2.5rem;
     align-items: start;
+    max-width: 1050px;
 }
 
 .work-card {
@@ -792,7 +793,7 @@ body:not(.is-homepage) .section-headline {
 .work-cover-img {
     width: 100%;
     height: auto;
-    max-height: 520px;
+    max-height: 380px;
     object-fit: contain;
     display: block;
     transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
@@ -804,14 +805,16 @@ body:not(.is-homepage) .section-headline {
     filter: brightness(1.15);
 }
 
-/* Hover overlay: displays Title (Year) */
+/* Hover overlay: displays Title with Year on a new line */
 .work-card-hover-overlay {
     position: absolute;
     inset: 0;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: rgba(205, 203, 204, 0.72);
+    gap: 0.35rem;
+    background: rgba(205, 203, 204, 0.75);
     backdrop-filter: blur(2px);
     opacity: 0;
     transition: opacity 0.3s ease;
@@ -828,10 +831,19 @@ body:not(.is-homepage) .section-headline {
 
 .work-card-hover-title {
     font-family: var(--font-main);
-    font-size: 1.5rem;
+    font-size: 1.45rem;
     font-weight: 500;
     color: #111111;
     letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+.work-card-hover-year {
+    font-family: var(--font-main);
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #333333;
+    letter-spacing: 0.02em;
 }
 
 /* 11b. WORK DETAIL VIEW (Riccardo Tesorini Style) */
@@ -929,6 +941,7 @@ body:not(.is-homepage) .section-headline {
 
 .work-detail-cover-wrapper {
     width: 100%;
+    max-width: 480px;
     border-radius: 4px;
     overflow: hidden;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
@@ -938,7 +951,7 @@ body:not(.is-homepage) .section-headline {
 .work-detail-cover-img {
     width: 100%;
     height: auto;
-    max-height: 550px;
+    max-height: 440px;
     object-fit: contain;
     display: block;
 }

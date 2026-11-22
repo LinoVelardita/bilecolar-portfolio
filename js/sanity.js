@@ -35,7 +35,7 @@ const SanityClient = {
         // Fallback Bio
         return {
             title: "About bilecolar",
-            text: "Bruno Cusumano, in arte bilecolar, è un Sound Designer e Music Producer la cui ricerca esplora i territori dell'acustica spaziale, del sound design sperimentale per arti visive e della composizione acusmatica. Attraverso sintesi modulare, elaborazione di registrazioni sul campo ed esplorazioni timbre/spazio, crea ambienti sonori immersivi e strutture compositive ad alta densità dinamica.",
+            text: "Bruno Cusumano (bilecolar) is a composer, sound designer, and sound artist working in the field of acousmatic music and electronic sound research. He is currently pursuing a master's degree in Sound Design at the Bologna Conservatory, following his degree in Electronic Music. He has worked as a producer and sound engineer at the record label No Face Studio. His compositions have been featured at experimental music festivals and acousmatic concerts in venues such as Tempo Reale, Napoli Totale Elettronica, ROBOT Festival and SuonoformaDeeply focused on the exploration of timbral possibilities, he shapes his personal sound through processed field recordings, digital synthesis, and generative algorithms. He's currently working on new sonic possibilities in the field of sound art, with a particular focus on the representation of precise virtual environments that reflect inaccessible real ecosystems, to make experimental sound documentaries on the conservation issues geographical areas and social hardships.",
             imageUrl: "asset/pics/foto_bio.jpg"
         };
     },
@@ -63,7 +63,10 @@ const SanityClient = {
                 date: "2026",
                 section: "Acousmatic",
                 duration: "9’57’’",
-                description: "Composizione acusmatica fondata sulla tecnica del granulator brassage: micro-frammenti di materia sonora vengono ricombinati in tessiture timbriche in continua evoluzione spaziale.",
+                description: `The piece evokes the physical act of stirring. A flow where matter collides and 
+fuses into a new timbral alloy of frictions and hybridizations. Familiar sounds 
+encounter strange proximities, revealing hidden perspectives, while other 
+elements ferment to recompose themselves into new blends`,
                 link: "https://on.soundcloud.com/YxACer4QDmnk7pfU3M",
                 coverUrl: "asset/pics/Brassage.jpg",
                 credits: [
@@ -86,7 +89,14 @@ const SanityClient = {
                 date: "2025",
                 section: "Acousmatic",
                 duration: "8’20’’",
-                description: "Studio elettroacustico sulla percezione tattile del suono. Frequenze sub-basse e transitori acuti dialogano in uno spazio tridimensionale ad alta definizione drammaturgica.",
+                description: `The work serves as a study on the exploratory freedoms of timbres
+from various chaotic attractors, resulting from the application of
+chaos theory and dynamic systems in the frequency domain. Multiple
+dramaturgies are created through sound design and the materials
+used.
+Twenty-seven different chaotic attractors were programmed in Max
+MSP to generate their respective timbres, as well as to function
+as LFO modulators.`,
                 link: "https://on.soundcloud.com/YxACer4QDmnk7pfU3M",
                 coverUrl: "asset/pics/Sinestesia.jpg",
                 credits: [
@@ -108,8 +118,10 @@ const SanityClient = {
                 title: "I’m learning…",
                 date: "2024",
                 section: "av",
-                description: "Performance Audio/Video interattiva che indaga l'apprendimento computazionale e il rapporto percettivo uomo-macchina tramite frammenti video e sintesi granulare in tempo reale.",
-                link: "https://vimeo.com/1160273780?share=copy&fl=sv&fe=ci",
+                description: `The work attempts to translate "The Imitation Game"discussed by Alan Turing in his paper describing the logic of machine learning 
+into an audiovisual medium, aiming to highlight the differences between human and machine. Accordingly, the piece features three 
+parts, representing the three subjects of the Turing Test. With recent developments in artificial intelligence across all creative fields, 
+art-making is becoming akin to an imitation game that stifles the development of free thought and action.`,              link: "https://vimeo.com/1160273780?share=copy&fl=sv&fe=ci",
                 coverUrl: "asset/pics/learning.png",
                 credits: [
                     { label: "Title", value: "I’m learning…" },
@@ -132,7 +144,7 @@ const SanityClient = {
                 section: "Release",
                 duration: "7’45’’",
                 audioSpecs: "stereo",
-                description: "Raccolta discografica pubblicata in collaborazione con il centro di ricerca sonoro Tempo Reale. Un catalogo di opere per nastro, elettronica dal vivo e ambienti acusmatici.",
+                description: "Record collection released in collaboration with the sound research centre Tempo Reale. A catalogue of works for tape, live electronics, and acousmatic environments.",
                 link: "https://bandcamp.com/bilecolar",
                 coverUrl: "asset/pics/Tempo_Reale_Collection.jpg",
                 credits: [
