@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
         home: document.getElementById('view-home'),
         about: document.getElementById('view-about'),
         works: document.getElementById('view-works'),
+        workDetail: document.getElementById('view-work-detail'),
         agenda: document.getElementById('view-agenda'),
         contacts: document.getElementById('view-contacts')
     };
@@ -28,6 +29,31 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchResults = document.getElementById('search-results');
     const bgVideo = document.getElementById('bg-video');
 
+    function slugify(text) {
+        return (text || '')
+            .toLowerCase()
+            .replace(/’/g, '')
+            .replace(/'/g, '')
+            .replace(/#/g, '')
+            .replace(/\./g, '')
+            .replace(/…/g, '')
+            .trim()
+            .replace(/\s+/g, '-');
+    }
+
+    function findWorkBySlug(slug) {
+        if (!slug || !AppState.allWorks) return null;
+        const normalized = slug.toLowerCase().trim();
+        return AppState.allWorks.find(w => {
+            const wSlug = (w.slug || slugify(w.title)).toLowerCase();
+            if (wSlug === normalized) return true;
+            if (normalized === 'sinestesia' && wSlug.includes('sinestesia')) return true;
+            if (normalized === 'learning' && wSlug.includes('learning')) return true;
+            if (normalized === 'tempo-reale' && wSlug.includes('tempo-reale')) return true;
+            return false;
+        });
+    }
+
     /* --------------------------------------------------------------------------
        1. ROUTING & NAVIGATION
        -------------------------------------------------------------------------- */
@@ -35,12 +61,32 @@ document.addEventListener('DOMContentLoaded', () => {
         const hash = window.location.hash.replace('#', '') || 'home';
         const parts = hash.split('/');
         const mainRoute = parts[0];
-        const subRoute = (parts[1] && parts[1] !== 'all') ? parts[1] : 'acousmatic';
+        const subRoute = parts[1] || '';
 
         // Close overlays on navigation
         closeAllOverlays();
 
-        // Handle views
+        // Check for dedicated work detail page: #works/{slug}
+        if (mainRoute === 'works' && subRoute) {
+            const work = findWorkBySlug(subRoute);
+            if (work) {
+                Object.keys(views).forEach(key => {
+                    if (views[key]) {
+                        views[key].classList.remove('active-view');
+                    }
+                });
+                if (views.workDetail) {
+                    views.workDetail.classList.add('active-view');
+                    renderWorkDetail(work);
+                }
+                document.body.classList.remove('is-homepage');
+                AppState.currentSection = 'work-detail';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+        }
+
+        // Handle standard views
         Object.keys(views).forEach(key => {
             if (views[key]) {
                 if (key === mainRoute) {
@@ -62,7 +108,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Works section tab switching
         if (mainRoute === 'works') {
-            switchWorksTab(subRoute);
+            const validTabs = ['acousmatic', 'av', 'release'];
+            const targetTab = (subRoute && validTabs.includes(subRoute.toLowerCase())) ? subRoute : 'acousmatic';
+            switchWorksTab(targetTab);
         }
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -300,72 +348,89 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('div');
             card.className = 'work-card';
             card.dataset.section = (work.section || '').toLowerCase();
+            const slug = work.slug || slugify(work.title);
+            card.dataset.slug = slug;
             card.id = `work-card-${work._id || index}`;
-
-            const detailsId = `work-details-${work._id || index}`;
 
             // Make card interactive and accessible (§5)
             card.setAttribute('role', 'button');
             card.setAttribute('tabindex', '0');
-            card.setAttribute('aria-expanded', 'false');
-            card.setAttribute('aria-controls', detailsId);
+            card.setAttribute('aria-label', `${work.title} (${getWorkDate(work)})`);
 
             card.innerHTML = `
                 <div class="work-cover-wrapper">
                     <img src="${work.coverUrl || 'asset/pics/Brassage.jpg'}" alt="${work.title}" class="work-cover-img" loading="lazy">
-                </div>
-                <div class="work-card-header">
-                    <span class="work-section-tag">${work.section || 'Work'}</span>
-                    <h3 class="work-title">${work.title}</h3>
-                </div>
-                <div class="work-expandable" id="${detailsId}">
-                    <div class="work-expandable-inner">
-                        <div class="work-details">
-                            <span class="work-date">${getWorkDate(work)}</span>
-                            <p class="work-description">${work.description || ''}</p>
-                            ${work.link ? `<a href="${work.link}" target="_blank" rel="noopener noreferrer" class="work-link" tabindex="-1">Ascolta / Vedi Progetto →</a>` : ''}
-                        </div>
+                    <div class="work-card-hover-overlay">
+                        <span class="work-card-hover-title">${work.title} (${getWorkDate(work)})</span>
                     </div>
                 </div>
             `;
 
-            // Toggle logic (§5.2: one open at a time, click again collapses)
-            function toggleCard(e) {
-                // If click was on the external link inside, let it navigate
-                if (e && e.target.closest('.work-link')) return;
-
-                const isCurrentlyExpanded = card.classList.contains('is-expanded');
-
-                // Close all cards first
-                document.querySelectorAll('.work-card').forEach(otherCard => {
-                    otherCard.classList.remove('is-expanded');
-                    otherCard.setAttribute('aria-expanded', 'false');
-                    const link = otherCard.querySelector('.work-link');
-                    if (link) link.setAttribute('tabindex', '-1');
-                });
-
-                // If it was not open, open it
-                if (!isCurrentlyExpanded) {
-                    card.classList.add('is-expanded');
-                    card.setAttribute('aria-expanded', 'true');
-                    const link = card.querySelector('.work-link');
-                    if (link) link.removeAttribute('tabindex');
-                }
-            }
-
-            card.addEventListener('click', toggleCard);
+            // On click: navigate to dedicated work detail page (#works/{slug})
+            card.addEventListener('click', () => {
+                window.location.hash = `#works/${slug}`;
+            });
 
             // Keyboard accessibility (Enter / Space)
             card.addEventListener('keydown', (e) => {
-                // If focused directly on the card (not the inner link)
-                if (e.target === card && (e.key === 'Enter' || e.key === ' ')) {
+                if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
-                    toggleCard();
+                    window.location.hash = `#works/${slug}`;
                 }
             });
 
             worksGrid.appendChild(card);
         });
+    }
+
+    function renderWorkDetail(work) {
+        const container = document.getElementById('work-detail-content');
+        if (!container || !work) return;
+
+        const presentedHtml = (work.presentedAt && work.presentedAt.length > 0) ? `
+            <div class="work-detail-block work-detail-presented">
+                <h2 class="work-detail-block-title">PRESENTED AT</h2>
+                <ul class="work-detail-presented-list">
+                    ${work.presentedAt.map(item => `<li>${item}</li>`).join('')}
+                </ul>
+            </div>
+        ` : '';
+
+        const creditsHtml = (work.credits && work.credits.length > 0) ? `
+            <div class="work-detail-block work-detail-credits">
+                <h2 class="work-detail-block-title">CREDITS</h2>
+                <div class="work-detail-credits-list">
+                    ${work.credits.map(c => `
+                        <div class="work-detail-credit-row">
+                            <span class="work-detail-credit-label">${c.label}</span>
+                            <span class="work-detail-credit-value">${c.value}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        container.innerHTML = `
+            <h1 class="work-detail-title">${work.title}</h1>
+            <div class="work-detail-grid">
+                <div class="work-detail-info">
+                    <div class="work-detail-description">
+                        <p>${work.description || ''}</p>
+                    </div>
+                    ${presentedHtml}
+                    ${creditsHtml}
+                </div>
+                <div class="work-detail-media">
+                    <div class="work-detail-cover-wrapper">
+                        <img src="${work.coverUrl || 'asset/pics/Brassage.jpg'}" alt="${work.title}" class="work-detail-cover-img">
+                    </div>
+                    ${work.link ? `
+                    <a href="${work.link}" target="_blank" rel="noopener noreferrer" class="work-detail-action-link">
+                        Ascolta / Vedi progetto →
+                    </a>` : ''}
+                </div>
+            </div>
+        `;
     }
 
     function switchWorksTab(tabName) {
@@ -454,11 +519,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const secMatch = (work.section || '').toLowerCase().includes(query);
 
             if (titleMatch || descMatch || secMatch) {
+                const slug = work.slug || slugify(work.title);
                 matches.push({
                     title: work.title,
                     snippet: work.description ? work.description.substring(0, 90) + '...' : '',
                     badge: work.section || 'Work',
-                    hash: `#works/${(work.section || 'all').toLowerCase()}`
+                    hash: `#works/${slug}`
                 });
             }
         });
@@ -563,6 +629,124 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Start App
+    /* --------------------------------------------------------------------------
+       6. PRELOADER SCREEN (Vincenzo Pizzi Reference: Slit Reveal)
+       -------------------------------------------------------------------------- */
+    function initPreloader() {
+        const preloader = document.getElementById('preloader');
+        const preloaderLine = document.getElementById('preloader-line');
+        const preloaderPercent = document.getElementById('preloader-percent');
+        const preloaderText = document.getElementById('preloader-text');
+        if (!preloader) return;
+
+        // Assets to monitor: work covers and bio image
+        const assetsToPreload = [
+            'asset/pics/Brassage.jpg',
+            'asset/pics/Sinestesia.jpg',
+            'asset/pics/learning.png',
+            'asset/pics/Tempo_Reale_Collection.jpg',
+            'asset/pics/foto_bio.jpg'
+        ];
+
+        let loadedCount = 0;
+        const totalAssets = assetsToPreload.length + 1; // +1 for bgVideo
+        let isComplete = false;
+        let visualProgress = 0;
+
+        function markAssetLoaded() {
+            loadedCount++;
+        }
+
+        assetsToPreload.forEach(src => {
+            const img = new Image();
+            img.onload = markAssetLoaded;
+            img.onerror = markAssetLoaded;
+            img.src = src;
+        });
+
+        if (bgVideo) {
+            if (bgVideo.readyState >= 3) {
+                markAssetLoaded();
+            } else {
+                const onVideoReady = () => {
+                    bgVideo.removeEventListener('canplay', onVideoReady);
+                    bgVideo.removeEventListener('loadeddata', onVideoReady);
+                    markAssetLoaded();
+                };
+                bgVideo.addEventListener('canplay', onVideoReady);
+                bgVideo.addEventListener('loadeddata', onVideoReady);
+            }
+        } else {
+            markAssetLoaded();
+        }
+
+        const startTime = performance.now();
+        const maxDuration = 8000; // max 8s as requested
+        const minDuration = 1000; // smooth minimum so users enjoy the clean animation
+
+        function updateProgress(now) {
+            if (isComplete) return;
+
+            const elapsed = now - startTime;
+            const assetRatio = Math.min(loadedCount / totalAssets, 1);
+
+            let targetProgress = 0;
+            if (elapsed >= maxDuration) {
+                targetProgress = 100;
+            } else if (assetRatio === 1 && elapsed >= minDuration) {
+                targetProgress = 100;
+            } else {
+                const timeProgress = (elapsed / maxDuration) * 100;
+                const assetProgress = assetRatio * 100;
+                targetProgress = Math.min(Math.floor(assetProgress * 0.7 + timeProgress * 0.3), 99);
+            }
+
+            if (visualProgress < targetProgress) {
+                visualProgress += Math.max(1, Math.ceil((targetProgress - visualProgress) * 0.15));
+                if (visualProgress > 100) visualProgress = 100;
+            }
+
+            if (preloaderLine) preloaderLine.style.width = visualProgress + '%';
+            if (preloaderPercent) preloaderPercent.textContent = visualProgress + '%';
+
+            if (visualProgress >= 100) {
+                isComplete = true;
+                finishPreloader();
+                return;
+            }
+
+            requestAnimationFrame(updateProgress);
+        }
+
+        requestAnimationFrame(updateProgress);
+
+        function finishPreloader() {
+            if (preloaderText) {
+                preloaderText.classList.add('is-visible');
+            }
+
+            setTimeout(() => {
+                preloader.classList.add('is-revealing');
+
+                if (bgVideo) {
+                    try {
+                        bgVideo.currentTime = 0;
+                        const p = bgVideo.play();
+                        if (p !== undefined) p.catch(() => {});
+                    } catch (e) {
+                        console.warn("Video restart handled:", e);
+                    }
+                }
+
+                setTimeout(() => {
+                    preloader.classList.add('is-hidden');
+                    preloader.setAttribute('aria-hidden', 'true');
+                }, 900);
+            }, 500);
+        }
+    }
+
+    // Start App & Preloader
+    initPreloader();
     initData();
 });

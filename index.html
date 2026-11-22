@@ -10,6 +10,21 @@
 
 <body class="is-homepage">
 
+    <!-- 0. PRELOADER SCREEN (Initial Load) -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+        <div class="preloader-panel preloader-top"></div>
+        <div class="preloader-panel preloader-bottom"></div>
+        <div class="preloader-content">
+            <div class="preloader-text" id="preloader-text">bilecolar - sound designer &amp; music producer</div>
+            <div class="preloader-line-row">
+                <div class="preloader-line-track">
+                    <div class="preloader-line-fill" id="preloader-line"></div>
+                </div>
+                <div class="preloader-percent" id="preloader-percent">0%</div>
+            </div>
+        </div>
+    </div>
+
     <!-- 1. BACKGROUND VIDEO -->
     <div class="bg-video-container">
         <video class="bg-video" id="bg-video" autoplay muted loop playsinline preload="auto">
@@ -147,6 +162,13 @@
             </div>
             <div class="works-collection-grid" id="works-grid">
                 <!-- Works items populated dynamically via Sanity API -->
+            </div>
+        </section>
+
+        <!-- Work Detail View (Tesorini Style) -->
+        <section id="view-work-detail" class="view-section">
+            <div class="work-detail-container" id="work-detail-content">
+                <!-- Dynamically populated based on slug -->
             </div>
         </section>
 

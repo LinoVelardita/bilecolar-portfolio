@@ -123,6 +123,120 @@ button {
     color: inherit;
 }
 
+/* ==========================================================================
+   0. PRELOADER SCREEN (Vincenzo Pizzi Reference: Slit Reveal)
+   ========================================================================== */
+.preloader {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 99999;
+    pointer-events: auto;
+    overflow: hidden;
+}
+
+.preloader-panel {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: #000000;
+    transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+    z-index: 1;
+}
+
+.preloader-top {
+    top: 0;
+}
+
+.preloader-bottom {
+    bottom: 0;
+}
+
+.preloader-content {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+    z-index: 2;
+    padding: 0 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    box-sizing: border-box;
+    transition: opacity 0.35s ease;
+}
+
+.preloader-text {
+    font-family: var(--font-main);
+    font-weight: 400;
+    font-size: 1.05rem;
+    color: #ffffff;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.9rem;
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.preloader-text.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.preloader-line-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 1.5rem;
+}
+
+.preloader-line-track {
+    flex: 1;
+    height: 1px;
+    background-color: rgba(68, 68, 68, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.preloader-line-fill {
+    height: 100%;
+    width: 0%;
+    background-color: #444444;
+    transition: width 0.08s linear;
+}
+
+.preloader-percent {
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    color: #888888;
+    font-variant-numeric: tabular-nums;
+    min-width: 45px;
+    text-align: right;
+    user-select: none;
+}
+
+/* Slit reveal state */
+.preloader.is-revealing .preloader-content {
+    opacity: 0;
+}
+
+.preloader.is-revealing .preloader-top {
+    transform: translateY(-100%);
+}
+
+.preloader.is-revealing .preloader-bottom {
+    transform: translateY(100%);
+}
+
+.preloader.is-hidden {
+    display: none !important;
+}
+
 /* 4. BACKGROUND VIDEO */
 .bg-video-container {
     position: fixed;
@@ -190,8 +304,47 @@ button {
     mix-blend-mode: exclusion;
 }
 
+/* Non-homepage global styling (#CDCBCC solid background, Tesorini style) */
+body:not(.is-homepage) {
+    background-color: #CDCBCC;
+    color: #111111;
+}
+
+body:not(.is-homepage) .bg-video-container {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
 body:not(.is-homepage) .site-header {
-    position: absolute;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #CDCBCC;
+    mix-blend-mode: normal;
+    pointer-events: auto;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+body:not(.is-homepage) .site-header .home-text-blend,
+body:not(.is-homepage) .site-title,
+body:not(.is-homepage) .nav-link {
+    color: #111111;
+}
+
+body:not(.is-homepage) .header-subtitle {
+    color: #333333;
+}
+
+body:not(.is-homepage) .search-icon-svg {
+    stroke: #111111;
+}
+
+body:not(.is-homepage) .hamburger-btn span {
+    background-color: #111111;
 }
 
 .header-brand {
@@ -304,9 +457,9 @@ body:not(.is-homepage) .site-header {
     transform: translateY(-9px) rotate(-45deg);
 }
 
-/* 7. FIXED CONTACTS (Bottom-left) */
+/* 7. SOCIAL CONTACT ICONS (Bottom-left, normal page element at bottom of page) */
 .fixed-contacts {
-    position: fixed;
+    position: absolute;
     bottom: 2.5rem;
     left: 3.5rem;
     z-index: 999;
@@ -317,6 +470,15 @@ body:not(.is-homepage) .site-header {
 
 body:not(.is-homepage) .fixed-contacts {
     position: absolute;
+}
+
+body:not(.is-homepage) .fixed-contacts .social-icon-img {
+    filter: brightness(0);
+    opacity: 0.85;
+}
+
+body:not(.is-homepage) .fixed-contacts .social-icon-link:hover .social-icon-img {
+    opacity: 1;
 }
 
 .social-icon-link {
@@ -512,8 +674,8 @@ body.overlay-open .hamburger-btn {
     position: relative;
     border-radius: var(--border-radius);
     overflow: hidden;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
-    border: 1px solid var(--color-border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .about-img {
@@ -521,20 +683,17 @@ body.overlay-open .hamburger-btn {
     height: auto;
     display: block;
     object-fit: cover;
-    /* Zoom effect removed per §4.2 */
 }
-
-/* Hover zoom removed per §4.2: .about-image-wrapper:hover .about-img { transform: scale(1.03); } */
 
 .about-text-content {
     display: flex;
     flex-direction: column;
     gap: 1.8rem;
-    background: var(--color-card-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    padding: 2.5rem;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
 }
 
 .section-headline {
@@ -546,33 +705,42 @@ body.overlay-open .hamburger-btn {
     text-transform: uppercase;
 }
 
-.about-bio-paragraph {
-    font-size: 1.2rem;
-    line-height: 1.7;
-    color: rgba(244, 244, 245, 0.9);
-    font-weight: 300;
+body:not(.is-homepage) .section-headline {
+    color: #111111;
 }
 
-/* 11. WORKS PAGE */
+.about-bio-paragraph {
+    font-size: 1.25rem;
+    line-height: 1.75;
+    color: #1a1a1a;
+    font-weight: 400;
+}
+
+/* 11. WORKS PAGE (Riccardo Tesorini Audiovisuals Style) */
 .works-header-nav {
     display: flex;
     gap: 2rem;
-    margin-bottom: 3rem;
-    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 3.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
     padding-bottom: 1rem;
 }
 
 .works-tab-btn {
     font-size: 1.4rem;
     font-weight: 500;
-    color: var(--color-text-muted);
-    transition: color var(--transition-fast), border-color var(--transition-fast);
+    color: #666666;
+    transition: color var(--transition-fast);
     padding-bottom: 0.5rem;
     position: relative;
+    cursor: pointer;
+}
+
+.works-tab-btn:hover {
+    color: #111111;
 }
 
 .works-tab-btn.active {
-    color: var(--color-text-static);
+    color: #111111;
 }
 
 .works-tab-btn.active::after {
@@ -582,146 +750,218 @@ body.overlay-open .hamburger-btn {
     left: 0;
     width: 100%;
     height: 2px;
-    background-color: var(--color-accent);
+    background-color: #111111;
 }
 
 .works-collection-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-    gap: 2.5rem;
+    gap: 3.5rem;
     align-items: start;
 }
 
 .work-card {
-    background: var(--color-card-bg);
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
+    position: relative;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
     cursor: pointer;
-}
-
-.work-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(197, 240, 225, 0.4);
-    box-shadow: 0 16px 32px rgba(0,0,0,0.5);
+    transition: transform var(--transition-fast);
 }
 
 .work-card:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 2px solid #111111;
+    outline-offset: 4px;
 }
 
-/* §4.1 Proportional dimensions, no crop, object-fit: contain */
+/* Cover wrapper & image */
 .work-cover-wrapper {
     position: relative;
     width: 100%;
-    background: #121215;
+    background: rgba(0, 0, 0, 0.04);
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    border-radius: 4px;
 }
 
 .work-cover-img {
     width: 100%;
     height: auto;
-    max-height: 480px;
+    max-height: 520px;
     object-fit: contain;
     display: block;
-    transition: transform 0.4s ease;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease;
 }
 
+/* Hover effect: slight zoom + slight lightening */
 .work-card:hover .work-cover-img {
-    transform: scale(1.02);
+    transform: scale(1.03);
+    filter: brightness(1.15);
 }
 
-/* Card Header — always visible */
-.work-card-header {
-    padding: 1.2rem 1.5rem;
+/* Hover overlay: displays Title (Year) */
+.work-card-hover-overlay {
+    position: absolute;
+    inset: 0;
     display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+    align-items: center;
+    justify-content: center;
+    background: rgba(205, 203, 204, 0.72);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    padding: 1.5rem;
+    text-align: center;
+    pointer-events: none;
+    border-radius: 4px;
 }
 
-.work-section-tag {
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-accent);
-    font-weight: 700;
+.work-card:hover .work-card-hover-overlay,
+.work-card:focus-visible .work-card-hover-overlay {
+    opacity: 1;
 }
 
-.work-title {
-    font-size: 1.4rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-}
-
-/* §5 Expandable details: hidden initially, expanded on click */
-.work-expandable {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.work-card.is-expanded .work-expandable {
-    grid-template-rows: 1fr;
-}
-
-.work-expandable-inner {
-    overflow: hidden;
-}
-
-.work-details {
-    padding: 0 1.5rem 1.5rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.8rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    padding-top: 1rem;
-    margin-top: 0.2rem;
-}
-
-.work-date {
-    font-size: 0.85rem;
-    color: var(--color-text-muted);
-    font-weight: 400;
-    letter-spacing: 0.03em;
-}
-
-.work-description {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: rgba(244, 244, 245, 0.85);
-    font-weight: 300;
-}
-
-.work-link {
-    margin-top: 0.5rem;
-    font-size: 0.9rem;
+.work-card-hover-title {
+    font-family: var(--font-main);
+    font-size: 1.5rem;
     font-weight: 500;
-    color: var(--color-accent);
+    color: #111111;
+    letter-spacing: -0.01em;
+}
+
+/* 11b. WORK DETAIL VIEW (Riccardo Tesorini Style) */
+.work-detail-container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    color: #111111;
+}
+
+.work-detail-title {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: #111111;
+    margin-bottom: 2.5rem;
+}
+
+.work-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5rem;
+    align-items: start;
+}
+
+.work-detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.work-detail-description p {
+    font-size: 1.25rem;
+    line-height: 1.75;
+    color: #1a1a1a;
+    font-weight: 400;
+}
+
+.work-detail-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.work-detail-block-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #111111;
+}
+
+.work-detail-presented-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.work-detail-presented-list li {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: #222222;
+    font-weight: 400;
+}
+
+.work-detail-credits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.work-detail-credit-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #222222;
+}
+
+.work-detail-credit-label {
+    font-weight: 600;
+    color: #111111;
+    min-width: 105px;
+}
+
+.work-detail-media {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+}
+
+.work-detail-cover-wrapper {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.work-detail-cover-img {
+    width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: contain;
+    display: block;
+}
+
+.work-detail-action-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    transition: gap var(--transition-fast), color var(--transition-fast);
+    gap: 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #111111;
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid #111111;
+    transition: gap 0.2s ease, opacity 0.2s ease;
 }
 
-.work-link:hover {
-    gap: 0.7rem;
-    color: #fff;
+.work-detail-action-link:hover {
+    gap: 0.85rem;
+    opacity: 0.7;
 }
 
-.work-link:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-}
-
-/* 11b. AGENDA PAGE (§6) */
+/* 11c. AGENDA PAGE (§6) */
 .agenda-container {
     max-width: 900px;
     display: flex;
@@ -733,9 +973,9 @@ body.overlay-open .hamburger-btn {
     font-size: 2.2rem;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: var(--color-accent);
+    color: #111111;
     padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
     margin-top: 1rem;
 }
 
@@ -753,7 +993,7 @@ body.overlay-open .hamburger-btn {
 .agenda-item {
     font-size: 1.05rem;
     line-height: 1.65;
-    color: rgba(244, 244, 245, 0.9);
+    color: #222222;
     font-weight: 400;
     padding-left: 0.5rem;
     position: relative;
@@ -762,25 +1002,25 @@ body.overlay-open .hamburger-btn {
 }
 
 .agenda-item:hover {
-    border-left-color: var(--color-accent);
+    border-left-color: #111111;
 }
 
 /* Links in Agenda — distinct style, maintains Neue Montreal (§6.2) */
 .agenda-link {
     font-weight: 600;
-    color: #ffffff;
+    color: #111111;
     text-decoration: none;
     transition: color var(--transition-fast);
     display: inline;
 }
 
 .agenda-link:hover {
-    color: var(--color-accent);
+    color: #555555;
     text-decoration: none;
 }
 
 .agenda-link:focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid #111111;
     outline-offset: 2px;
     border-radius: 2px;
 }
@@ -801,7 +1041,7 @@ body.overlay-open .hamburger-btn {
 .contact-text-intro {
     font-size: 1.25rem;
     line-height: 1.6;
-    color: var(--color-text-muted);
+    color: #222222;
     font-weight: 300;
 }
 
@@ -818,21 +1058,32 @@ body.overlay-open .hamburger-btn {
     gap: 1rem;
     font-size: 1.1rem;
     padding: 0.8rem 1.2rem;
-    background: var(--color-card-bg);
-    border: 1px solid var(--color-border);
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.15);
     border-radius: var(--border-radius);
-    transition: border-color var(--transition-fast), transform var(--transition-fast);
+    color: #111111;
+    transition: border-color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
 }
 
 .contact-item-row:hover {
-    border-color: var(--color-accent);
+    border-color: #111111;
+    background-color: rgba(0, 0, 0, 0.03);
     transform: translateX(4px);
 }
 
 .contact-item-icon {
     width: 22px;
     height: 22px;
-    filter: invert(1);
+    filter: brightness(0);
+    opacity: 0.85;
+    flex-shrink: 0;
+}
+
+.contact-item-row span {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    flex: 1;
 }
 
 /* Contact Form */
@@ -840,10 +1091,10 @@ body.overlay-open .hamburger-btn {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    background: var(--color-card-bg);
-    padding: 2.5rem;
+    background: transparent;
+    padding: 2.2rem;
     border-radius: var(--border-radius);
-    border: 1px solid var(--color-border);
+    border: 1px solid rgba(0, 0, 0, 0.15);
 }
 
 .form-group {
@@ -856,26 +1107,27 @@ body.overlay-open .hamburger-btn {
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--color-text-muted);
-    font-weight: 500;
+    color: #333333;
+    font-weight: 600;
 }
 
 .form-input, .form-textarea, .form-select {
     width: 100%;
     padding: 0.9rem 1.1rem;
-    background: rgba(10, 10, 12, 0.7);
-    border: 1px solid var(--color-border);
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(0, 0, 0, 0.2);
     border-radius: 6px;
-    color: var(--color-text-static);
+    color: #111111;
     font-family: inherit;
     font-size: 1rem;
     outline: none;
-    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .form-input:focus, .form-textarea:focus, .form-select:focus {
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px rgba(197, 240, 225, 0.15);
+    border-color: #111111;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+    background-color: #ffffff;
 }
 
 .form-textarea {
@@ -885,8 +1137,8 @@ body.overlay-open .hamburger-btn {
 
 .submit-btn {
     padding: 1rem 2rem;
-    background: var(--color-accent);
-    color: #09090b;
+    background: #111111;
+    color: #ffffff;
     font-weight: 700;
     font-size: 1rem;
     letter-spacing: 0.03em;
@@ -897,18 +1149,18 @@ body.overlay-open .hamburger-btn {
 }
 
 .submit-btn:hover {
-    background: #e2f9f0;
+    background: #333333;
     transform: translateY(-2px);
 }
 
 .form-status-msg {
     font-size: 0.95rem;
-    color: var(--color-accent);
+    color: #111111;
     display: none;
     padding: 0.8rem;
     border-radius: 6px;
-    background: rgba(197, 240, 225, 0.1);
-    border: 1px solid rgba(197, 240, 225, 0.3);
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.15);
     text-align: center;
 }
 
@@ -1071,17 +1323,52 @@ body.overlay-open .hamburger-btn {
         padding: 9.5rem 1.5rem 5rem 1.5rem;
     }
 
-    .about-grid, .contacts-wrapper {
+    .about-grid {
         grid-template-columns: 1fr;
         gap: 2.5rem;
     }
 
+    /* Contacts responsive bug fix (§4) */
+    .contacts-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .contacts-info,
+    .contact-links-list,
+    .contact-form {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .contact-item-row {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 0.75rem 0.9rem;
+    }
+
+    .contact-item-row span {
+        font-size: 0.95rem;
+        word-break: break-all;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-form {
+        padding: 1.6rem 1.3rem;
+    }
+
     .about-text-content {
-        padding: 1.8rem;
+        padding: 0;
     }
 
     .works-collection-grid {
         grid-template-columns: 1fr;
+        gap: 2.5rem;
     }
 
     .section-headline {
@@ -1092,9 +1379,13 @@ body.overlay-open .hamburger-btn {
         font-size: 2.2rem;
     }
 
+    /* Homepage title: ~30% larger on mobile, single line, constrained before hamburger */
     .site-title {
-        font-size: clamp(2rem, 7.5vw, 3.2rem);
-        max-width: 100%;
+        font-size: clamp(2.6rem, 9.5vw, 3.9rem);
+        white-space: nowrap;
+        max-width: calc(100vw - 4.5rem);
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .header-subtitle {
@@ -1107,6 +1398,38 @@ body.overlay-open .hamburger-btn {
 
     .agenda-item {
         font-size: 0.95rem;
+    }
+
+    /* Work detail mobile stacking: Title -> Cover + Link -> Description -> Presented at -> Credits */
+    .work-detail-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+
+    .work-detail-media {
+        order: 1;
+        width: 100%;
+    }
+
+    .work-detail-info {
+        order: 2;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .work-detail-description {
+        order: 1;
+    }
+
+    .work-detail-presented {
+        order: 2;
+    }
+
+    .work-detail-credits {
+        order: 3;
     }
 }
 
@@ -1126,11 +1449,15 @@ body.overlay-open .hamburger-btn {
     }
 
     .header-brand {
-        max-width: calc(100vw - 4rem);
+        max-width: calc(100vw - 4.2rem);
     }
 
     .site-title {
-        font-size: clamp(1.8rem, 7vw, 2.6rem);
+        font-size: clamp(2.3rem, 9vw, 3.3rem);
+        white-space: nowrap;
+        max-width: calc(100vw - 4.2rem);
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .view-section {
@@ -1139,6 +1466,32 @@ body.overlay-open .hamburger-btn {
 
     .works-tab-btn {
         font-size: 1.1rem;
+    }
+
+    .contact-form {
+        padding: 1.4rem 1rem;
+    }
+
+    .contact-item-row {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .contact-item-row span {
+        font-size: 0.85rem;
+    }
+
+    .work-detail-title {
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .preloader-content {
+        padding: 0 1.5rem;
+    }
+
+    .preloader-text {
+        font-size: 0.88rem;
     }
 }
 
@@ -1155,7 +1508,7 @@ body.overlay-open .hamburger-btn {
         transition: opacity 0.01ms !important;
     }
 
-    .work-expandable {
-        transition: none !important;
+    .preloader-panel {
+        transition: opacity 0.01ms !important;
     }
 }

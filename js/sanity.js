@@ -58,39 +58,91 @@ const SanityClient = {
         const localWorks = [
             {
                 _id: "w1",
+                slug: "brassage",
                 title: "Brassage",
                 date: "2026",
                 section: "Acousmatic",
+                duration: "9’57’’",
                 description: "Composizione acusmatica fondata sulla tecnica del granulator brassage: micro-frammenti di materia sonora vengono ricombinati in tessiture timbriche in continua evoluzione spaziale.",
                 link: "https://on.soundcloud.com/YxACer4QDmnk7pfU3M",
-                coverUrl: "asset/pics/Brassage.jpg"
+                coverUrl: "asset/pics/Brassage.jpg",
+                credits: [
+                    { label: "Title", value: "Brassage" },
+                    { label: "Author", value: "Bruno Cusumano" },
+                    { label: "Year", value: "2026" },
+                    { label: "Duration", value: "9’57’’" }
+                ],
+                presentedAt: [
+                    "27/09/26 — PAYSAGES | COMPOSÉS 2026, APNÉES, Grenoble (France)",
+                    "09/05/26 — Marginale, Napoli Totale, Opificio Puca, Sant’Arpino (Italy)",
+                    "20/03/26 — Magnetica 2026, Tempo Reale, Florence (Italy)",
+                    "14/02/26 — Suonoforma, Conservatorio G.B. Martini, Bologna (Italy)"
+                ]
             },
             {
                 _id: "w2",
+                slug: "sinestesia-1",
                 title: "Sinestesia #1",
                 date: "2025",
                 section: "Acousmatic",
+                duration: "8’20’’",
                 description: "Studio elettroacustico sulla percezione tattile del suono. Frequenze sub-basse e transitori acuti dialogano in uno spazio tridimensionale ad alta definizione drammaturgica.",
                 link: "https://on.soundcloud.com/YxACer4QDmnk7pfU3M",
-                coverUrl: "asset/pics/Sinestesia.jpg"
+                coverUrl: "asset/pics/Sinestesia.jpg",
+                credits: [
+                    { label: "Title", value: "Sinestesia #1" },
+                    { label: "Author", value: "Bruno Cusumano" },
+                    { label: "Year", value: "2025" },
+                    { label: "Duration", value: "8’20’’" }
+                ],
+                presentedAt: [
+                    "14/12/25 — Suonoforma, Conservatorio G.B. Martini, Bologna (Italy)",
+                    "13/12/25 — Audio Art Festival, PSeME/CIME, Kraków (Poland)",
+                    "04/06/25 — Maggio Elettrico, Tempo Reale, Florence (Italy)",
+                    "15/03/25 — Magnetica 2025, Tempo Reale, Florence (Italy)"
+                ]
             },
             {
                 _id: "w3",
-                title: "I'm learning...",
+                slug: "im-learning",
+                title: "I’m learning…",
                 date: "2024",
                 section: "av",
                 description: "Performance Audio/Video interattiva che indaga l'apprendimento computazionale e il rapporto percettivo uomo-macchina tramite frammenti video e sintesi granulare in tempo reale.",
-                link: "https://instagram.com/bilecolar",
-                coverUrl: "asset/pics/learning.png"
+                link: "https://vimeo.com/1160273780?share=copy&fl=sv&fe=ci",
+                coverUrl: "asset/pics/learning.png",
+                credits: [
+                    { label: "Title", value: "I’m learning…" },
+                    { label: "Author", value: "Bruno Cusumano" },
+                    { label: "Year", value: "2024" }
+                ],
+                presentedAt: [
+                    "13/11/26 — Noise//e, Milan (Italy)",
+                    "26/09/26 — Sintonie, Auditorium Filla, Bologna (Italy)",
+                    "11/04/26 — ANTRO, Turin (Italy)",
+                    "08/02/26 — Mani Pulsanti x Art City, Bologna (Italy)",
+                    "08/06/25 — Suono Domenica 2025, Conservatorio G.B. Martini, Bologna (Italy)"
+                ]
             },
             {
                 _id: "w4",
+                slug: "tempo-reale-collection",
                 title: "Tempo Reale Collection",
-                date: "2025",
+                date: "2024",
                 section: "Release",
-                description: "Raccolta discografica pubblicata in collaborazione con il centro di ricerca sonorio Tempo Reale. Un catalogo di opere per nastro, elettronica dal vivo e ambienti acusmatici.",
+                duration: "7’45’’",
+                audioSpecs: "stereo",
+                description: "Raccolta discografica pubblicata in collaborazione con il centro di ricerca sonoro Tempo Reale. Un catalogo di opere per nastro, elettronica dal vivo e ambienti acusmatici.",
                 link: "https://bandcamp.com/bilecolar",
-                coverUrl: "asset/pics/Tempo_Reale_Collection.jpg"
+                coverUrl: "asset/pics/Tempo_Reale_Collection.jpg",
+                credits: [
+                    { label: "Title", value: "Tempo Reale Collection" },
+                    { label: "Author", value: "Bruno Cusumano" },
+                    { label: "Year", value: "2024" },
+                    { label: "Duration", value: "7’45’’" },
+                    { label: "Audio specs", value: "stereo" }
+                ],
+                presentedAt: []
             }
         ];
 
