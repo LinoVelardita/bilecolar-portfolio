@@ -53,10 +53,11 @@ Ogni modifica va salvata con **Pubblica** (in basso a destra); il sito si aggior
 5. **Pubblica**. I lavori sono ordinati per anno, dal più recente.
 
 **Agenda**
-- *Agenda* → **+** → scegli la *Data*, scrivi il *Testo* (es. "Noise//e, Milano (IT), I'm learning…, screening").
+- *Agenda* → **+** → scrivi la *Data* come GG/MM/AAAA (es. 13/11/2026), poi il *Testo* (es. "Noise//e, Milano (IT), I'm learning…, screening").
+- Data non ancora fissata: scrivi **UPCOMING** (maiuscole o minuscole) al posto della data. L'evento compare in cima all'agenda, prima degli anni, come "UPCOMING • …". Quando la data è decisa, sostituisci UPCOMING con la data.
 - Per un link: seleziona la parola → icona della catena → incolla l'URL.
 - Eventi su più giorni: compila *Data mostrata* (es. "16-17/05").
-- L'anno e l'ordine sono automatici. Per togliere un evento: apri l'evento → menu **⋯** → **Elimina**.
+- L'anno e l'ordine sono automatici (gli eventi UPCOMING restano nell'ordine in cui li hai creati). Per togliere un evento: apri l'evento → menu **⋯** → **Elimina**.
 
 **Bio**
 - *Bio* → modifica testo e/o foto → **Pubblica**.

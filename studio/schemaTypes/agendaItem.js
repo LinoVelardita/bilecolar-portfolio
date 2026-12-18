@@ -1,15 +1,14 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {LinkIcon} from '@sanity/icons/Link'
+import {AgendaDateInput} from '../components/AgendaDateInput'
+import {formatAgendaDate, validateAgendaDate} from './agendaDate'
 
 const toPlainText = (blocks = []) =>
   blocks
     .filter((block) => block?._type === 'block')
     .map((block) => (block.children || []).map((child) => child.text).join(''))
     .join(' ')
-
-// "2026-11-13" -> "13/11/2026"
-const formatDate = (date) => (date ? date.split('-').reverse().join('/') : '')
 
 export const agendaItem = defineType({
   name: 'agendaItem',
@@ -21,16 +20,20 @@ export const agendaItem = defineType({
       name: 'date',
       title: 'Data',
       description:
-        'Gli eventi vengono raggruppati per anno e ordinati automaticamente dal più recente. Sul sito la data appare come GG/MM.',
-      type: 'date',
-      options: {dateFormat: 'DD/MM/YYYY'},
-      validation: (rule) => rule.required().error('Inserisci la data dell’evento'),
+        'Scrivi la data come GG/MM/AAAA (es. 13/11/2026), oppure UPCOMING se non è ancora fissata. Gli eventi con data vengono raggruppati per anno e ordinati automaticamente dal più recente (sul sito la data appare come GG/MM). Gli eventi UPCOMING compaiono in cima all’agenda, prima degli anni.',
+      // Stored as "AAAA-MM-GG" or "upcoming" (see agendaDate.js), so it still sorts by date
+      type: 'string',
+      components: {input: AgendaDateInput},
+      validation: (rule) => [
+        rule.required().error('Inserisci la data dell’evento oppure UPCOMING'),
+        rule.custom(validateAgendaDate),
+      ],
     }),
     defineField({
       name: 'dateLabel',
       title: 'Data mostrata (facoltativa)',
       description:
-        'Lascia vuoto per mostrare automaticamente GG/MM. Compila solo per eventi su più giorni, es. “16-17/05” o “31/09-01/10”.',
+        'Lascia vuoto per mostrare automaticamente GG/MM (o UPCOMING). Compila solo per eventi su più giorni, es. “16-17/05” o “31/09-01/10”.',
       type: 'string',
     }),
     defineField({
@@ -84,7 +87,7 @@ export const agendaItem = defineType({
     prepare({text, date, dateLabel}) {
       return {
         title: toPlainText(text) || 'Nuovo evento',
-        subtitle: [formatDate(date), dateLabel && `mostrata come “${dateLabel}”`]
+        subtitle: [formatAgendaDate(date), dateLabel && `mostrata come “${dateLabel}”`]
           .filter(Boolean)
           .join(' · '),
       }
