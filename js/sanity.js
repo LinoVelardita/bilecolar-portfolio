@@ -185,6 +185,7 @@ art-making is becoming akin to an imitation game that stifles the development of
 
     // 4. Fetch Agenda events, newest first (grouped by year in app.js).
     //    Returns null when Sanity is unavailable, so the static agenda in index.html stays.
+    // date is "YYYY-MM-DD" or "upcoming": as text, "upcoming" sorts before every date (desc)
     async getAgenda() {
         const groq = `*[_type == "agendaItem" && defined(date)] | order(date desc, _createdAt asc){
             _id,

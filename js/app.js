@@ -351,31 +351,44 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // "2026-11-13" -> "13/11", unless a custom label (e.g. "16-17/05") is set in Sanity
+    // Agenda "date" from Sanity: "YYYY-MM-DD", or "upcoming" (any case) for events without a date yet
+    function isUpcomingAgendaItem(item) {
+        return String(item.date || '').trim().toLowerCase() === 'upcoming';
+    }
+
     function formatAgendaDate(item) {
         if (item.dateLabel) return item.dateLabel;
+        if (isUpcomingAgendaItem(item)) return 'UPCOMING';
         const [, month, day] = (item.date || '').split('-');
         return `${day}/${month}`;
+    }
+
+    function renderAgendaList(items) {
+        return `
+                <ul class="agenda-list">
+                    ${items.map(item => `<li class="agenda-item">${escapeHtml(formatAgendaDate(item))} • ${agendaTextToHtml(item.text)}</li>`).join('\n                    ')}
+                </ul>
+        `;
     }
 
     function renderAgenda(items) {
         const container = document.querySelector('#view-agenda .agenda-container');
         if (!container || !items || items.length === 0) return;
 
-        // Items arrive sorted by date (newest first): group them by year
+        // UPCOMING events come first, without a year heading (in the order they were created)
+        const upcoming = items.filter(isUpcomingAgendaItem);
+
+        // Dated events arrive sorted by date (newest first): group them by year
         const groups = [];
-        items.forEach(item => {
+        items.filter(item => !isUpcomingAgendaItem(item)).forEach(item => {
             const year = (item.date || '').slice(0, 4);
             const last = groups[groups.length - 1];
             if (last && last.year === year) last.items.push(item);
             else groups.push({ year, items: [item] });
         });
 
-        container.innerHTML = groups.map(group => `
-                <h2 class="agenda-year-heading">${escapeHtml(group.year)}</h2>
-                <ul class="agenda-list">
-                    ${group.items.map(item => `<li class="agenda-item">${escapeHtml(formatAgendaDate(item))} • ${agendaTextToHtml(item.text)}</li>`).join('\n                    ')}
-                </ul>
-        `).join('');
+        container.innerHTML = (upcoming.length > 0 ? renderAgendaList(upcoming) : '') + groups.map(group => `
+                <h2 class="agenda-year-heading">${escapeHtml(group.year)}</h2>${renderAgendaList(group.items)}`).join('');
     }
 
     const WORK_DATES = {
