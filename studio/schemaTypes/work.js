@@ -2,10 +2,12 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 import {ProjectsIcon} from '@sanity/icons/Projects'
 
 // Sections of the "Works" page. `value` is what the website uses for the tabs
-// (#works/acousmatic, #works/av, #works/release): do not change the values.
+// (#works/acousmatic, #works/av, #works/installations, #works/release):
+// do not change the values. The order here is the order shown in the Studio.
 export const WORK_SECTIONS = [
   {title: 'Acousmatic', value: 'acousmatic'},
   {title: 'A/V', value: 'av'},
+  {title: 'Installations', value: 'installations'},
   {title: 'Release', value: 'release'},
 ]
 

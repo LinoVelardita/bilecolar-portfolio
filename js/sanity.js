@@ -41,7 +41,7 @@ const SanityClient = {
         };
     },
 
-    // 2. Fetch Works Collections (Acousmatic, A/V, Release)
+    // 2. Fetch Works Collections (Acousmatic, A/V, Installations, Release)
     async getWorks(section) {
         const groq = `*[_type == "work" && defined(title)${section ? ` && section == "${section.toLowerCase()}"` : ''}] | order(year desc, _createdAt desc, _id asc){
             _id,

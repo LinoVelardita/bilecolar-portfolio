@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Works section tab switching
         if (mainRoute === 'works') {
-            const validTabs = ['acousmatic', 'av', 'release'];
+            const validTabs = ['acousmatic', 'av', 'installations', 'release'];
             const targetTab = (subRoute && validTabs.includes(subRoute.toLowerCase())) ? subRoute : 'acousmatic';
             switchWorksTab(targetTab);
         }
