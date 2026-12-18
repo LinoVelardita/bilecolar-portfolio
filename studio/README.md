@@ -11,9 +11,11 @@ Pannello per modificare i contenuti di [www.bilecolar.com](https://www.bilecolar
 - Lo Studio **non usa token**: ogni persona entra con il proprio account Sanity.
 - **Non mettere mai token API** (`sk…`) in questa repo: è pubblica. Il dataset è pubblico in lettura e il sito non ha bisogno di token.
 
-## Sviluppatore: primo deploy dello Studio
+## Sviluppatore: deploy dello Studio
 
-Serve Node.js 22.21 o più recente.
+Lo Studio è pubblicato su **https://bilecolar.sanity.studio** (`appId` già impostato in `sanity.cli.js`).
+
+Si aggiorna da solo alle nuove versioni di Sanity (`autoUpdates`). Va ripubblicato solo se cambi lo schema o la configurazione in `studio/`. Serve Node.js 22.21 o più recente:
 
 ```bash
 cd studio
@@ -21,10 +23,6 @@ npm install
 npx sanity login
 npm run deploy
 ```
-
-Al primo deploy la CLI chiede un hostname (es. `bilecolar` → `https://bilecolar.sanity.studio`).
-Poi copia l'`appId` stampato dalla CLI in `sanity.cli.js` (`deployment.appId`) e fai commit.
-Per i deploy successivi (solo se cambi lo schema) basta `npm run deploy`. Lo Studio si aggiorna da solo alle nuove versioni di Sanity (`autoUpdates`).
 
 Per provarlo in locale: `npm run dev` → http://localhost:3333
 
@@ -44,7 +42,7 @@ Sul piano **Free** gli utenti possono essere solo *Administrator* o *Viewer* (Vi
 
 ## Guida per il cliente
 
-Apri lo Studio (`https://<hostname>.sanity.studio`) ed entra con l'account con cui sei stato invitato.
+Apri lo Studio (https://bilecolar.sanity.studio) ed entra con l'account con cui sei stato invitato.
 Ogni modifica va salvata con **Pubblica** (in basso a destra); il sito si aggiorna entro circa un minuto.
 
 **Aggiungere un work**
