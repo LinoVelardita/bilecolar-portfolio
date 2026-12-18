@@ -1,8 +1,13 @@
-# Environment / secrets
+# Environment / secrets (never commit Sanity API tokens: the repo is public)
 .env
+.env.*
 portfolio.env
-js/config.js
 scripts/seed_sanity.py
+
+# Sanity Studio (studio/)
+studio/node_modules/
+studio/dist/
+studio/.sanity/
 
 # Local agent/tool files
 .agents/

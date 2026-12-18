@@ -4,9 +4,10 @@
 
 const SanityClient = {
     getUrl(query) {
-        const { projectId, dataset, apiVersion } = window.SANITY_CONFIG;
+        const { projectId, dataset, apiVersion, useCdn } = window.SANITY_CONFIG;
         const encodedQuery = encodeURIComponent(query);
-        return `https://${projectId}.api.sanity.io/v${apiVersion}/data/query/${dataset}?query=${encodedQuery}`;
+        const host = useCdn ? 'apicdn.sanity.io' : 'api.sanity.io';
+        return `https://${projectId}.${host}/v${apiVersion}/data/query/${dataset}?query=${encodedQuery}`;
     },
 
     async query(groq) {
@@ -24,13 +25,13 @@ const SanityClient = {
 
     // 1. Fetch Bio Document
     async getBio() {
-        const groq = `*[_type == "bio"][0]{
-            title,
+        const groq = `*[_type == "bio"] | order(_updatedAt desc)[0]{
+            "title": image.alt,
             text,
             "imageUrl": image.asset->url
         }`;
         const result = await this.query(groq);
-        if (result) return result;
+        if (result && result.text) return result;
 
         // Fallback Bio
         return {
@@ -42,17 +43,20 @@ const SanityClient = {
 
     // 2. Fetch Works Collections (Acousmatic, A/V, Release)
     async getWorks(section) {
-        const groq = `*[_type == "work"${section ? ` && section == "${section}"` : ''}]{
+        const groq = `*[_type == "work" && defined(title)${section ? ` && section == "${section.toLowerCase()}"` : ''}] | order(year desc, _createdAt desc, _id asc){
             _id,
             title,
+            "slug": slug.current,
             section,
+            year,
             description,
-            date,
             link,
-            "coverUrl": cover.asset->url
+            "coverUrl": cover.asset->url,
+            credits,
+            presentedAt
         }`;
         const result = await this.query(groq);
-        if (result && result.length > 0) return result;
+        if (result && result.length > 0) return result.map(w => this.toWork(w));
 
         // Fallback Works List
         const localWorks = [
@@ -176,6 +180,58 @@ art-making is becoming akin to an imitation game that stifles the development of
         return {
             subtitle: "Sound Designer / Music Producer",
             videoUrl: "asset/background_video/background_lp.mp4"
+        };
+    },
+
+    // 4. Fetch Agenda events, newest first (grouped by year in app.js).
+    //    Returns null when Sanity is unavailable, so the static agenda in index.html stays.
+    async getAgenda() {
+        const groq = `*[_type == "agendaItem" && defined(date)] | order(date desc, _createdAt asc){
+            _id,
+            date,
+            dateLabel,
+            text
+        }`;
+        const result = await this.query(groq);
+        return (result && result.length > 0) ? result : null;
+    },
+
+    // URL-safe slug, same rule as the "Generate" button in the Studio (studio/schemaTypes/work.js)
+    slugify(text) {
+        return String(text || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[’'`]/g, '')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 96);
+    },
+
+    // Maps a Sanity "work" document to the shape used by app.js (same as the local fallback works)
+    toWork(doc) {
+        const c = doc.credits || {};
+        const credits = [
+            ['Title', c.title],
+            ['Author', c.author],
+            ['Year', c.year],
+            ['Duration', c.duration]
+        ].filter(([, value]) => value).map(([label, value]) => ({ label, value }));
+        (c.extra || []).forEach(row => {
+            if (row && row.label && row.value) credits.push({ label: row.label, value: row.value });
+        });
+
+        return {
+            _id: doc._id,
+            slug: doc.slug || this.slugify(doc.title),
+            title: doc.title,
+            date: doc.year ? String(doc.year) : '',
+            section: doc.section || '',
+            description: doc.description || '',
+            link: doc.link || '',
+            coverUrl: doc.coverUrl || '',
+            credits,
+            presentedAt: (doc.presentedAt || []).filter(Boolean)
         };
     }
 };

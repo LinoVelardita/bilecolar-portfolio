@@ -293,6 +293,10 @@ document.addEventListener('DOMContentLoaded', () => {
         AppState.allWorks = await window.SanityClient.getWorks();
         renderWorksList(AppState.allWorks);
 
+        // Fetch Agenda (if Sanity is unavailable the static agenda in index.html is kept)
+        const agendaItems = await window.SanityClient.getAgenda();
+        if (agendaItems) renderAgenda(agendaItems);
+
         // Assign IDs to agenda items for search targeting
         document.querySelectorAll('.agenda-item').forEach((item, index) => {
             if (!item.id) {
@@ -315,6 +319,63 @@ document.addEventListener('DOMContentLoaded', () => {
             bioImgEl.src = bio.imageUrl;
             bioImgEl.alt = bio.title || 'bilecolar Bio Photo';
         }
+    }
+
+    function escapeHtml(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    // Agenda "text" (Portable Text from Sanity) -> inline HTML, links styled as .agenda-link
+    function agendaTextToHtml(blocks) {
+        return (blocks || [])
+            .filter(block => block && block._type === 'block')
+            .map(block => {
+                const links = {};
+                (block.markDefs || []).forEach(def => {
+                    if (def && def._type === 'link' && def.href) links[def._key] = def.href;
+                });
+                return (block.children || []).map(span => {
+                    const text = escapeHtml(span.text);
+                    const linkKey = (span.marks || []).find(mark => links[mark]);
+                    return linkKey
+                        ? `<a href="${escapeHtml(links[linkKey])}" target="_blank" rel="noopener noreferrer" class="agenda-link">${text}</a>`
+                        : text;
+                }).join('');
+            })
+            .join(' ');
+    }
+
+    // "2026-11-13" -> "13/11", unless a custom label (e.g. "16-17/05") is set in Sanity
+    function formatAgendaDate(item) {
+        if (item.dateLabel) return item.dateLabel;
+        const [, month, day] = (item.date || '').split('-');
+        return `${day}/${month}`;
+    }
+
+    function renderAgenda(items) {
+        const container = document.querySelector('#view-agenda .agenda-container');
+        if (!container || !items || items.length === 0) return;
+
+        // Items arrive sorted by date (newest first): group them by year
+        const groups = [];
+        items.forEach(item => {
+            const year = (item.date || '').slice(0, 4);
+            const last = groups[groups.length - 1];
+            if (last && last.year === year) last.items.push(item);
+            else groups.push({ year, items: [item] });
+        });
+
+        container.innerHTML = groups.map(group => `
+                <h2 class="agenda-year-heading">${escapeHtml(group.year)}</h2>
+                <ul class="agenda-list">
+                    ${group.items.map(item => `<li class="agenda-item">${escapeHtml(formatAgendaDate(item))} • ${agendaTextToHtml(item.text)}</li>`).join('\n                    ')}
+                </ul>
+        `).join('');
     }
 
     const WORK_DATES = {
