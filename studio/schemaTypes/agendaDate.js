@@ -47,6 +47,16 @@ export function formatAgendaDate(value) {
   return isIsoDate(value) ? value.split('-').reverse().join('/') : String(value)
 }
 
+// Year chosen for an UPCOMING event: required only when the date is UPCOMING.
+export function validateUpcomingYear(year, date) {
+  if (!isUpcoming(date)) return true
+  if (year === undefined || year === null || year === '') {
+    return 'Scegli sotto quale anno mostrare l’evento UPCOMING'
+  }
+  if (!Number.isInteger(year) || year < 1900 || year > 2100) return 'Inserisci un anno valido, es. 2027'
+  return true
+}
+
 // Empty values are left to rule.required().
 export function validateAgendaDate(value) {
   if (!value || isUpcoming(value) || isIsoDate(value)) return true

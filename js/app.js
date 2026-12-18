@@ -356,6 +356,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return String(item.date || '').trim().toLowerCase() === 'upcoming';
     }
 
+    // Year heading of an agenda item: from its date, or the year chosen in the Studio for UPCOMING events
+    function getAgendaYear(item) {
+        if (isUpcomingAgendaItem(item)) {
+            const year = Number(item.upcomingYear);
+            return String(Number.isInteger(year) && year > 0 ? year : new Date().getFullYear());
+        }
+        return (item.date || '').slice(0, 4);
+    }
+
     function formatAgendaDate(item) {
         if (item.dateLabel) return item.dateLabel;
         if (isUpcomingAgendaItem(item)) return 'UPCOMING';
@@ -375,19 +384,21 @@ document.addEventListener('DOMContentLoaded', () => {
         const container = document.querySelector('#view-agenda .agenda-container');
         if (!container || !items || items.length === 0) return;
 
-        // UPCOMING events come first, without a year heading (in the order they were created)
-        const upcoming = items.filter(isUpcomingAgendaItem);
+        // Items arrive sorted by date, newest first, with UPCOMING events before every date.
+        // Order them by year (newest first) keeping that order within each year, so UPCOMING
+        // events open the year chosen for them, then group them under year headings.
+        const sorted = items
+            .map((item, index) => ({ item, index, year: getAgendaYear(item) }))
+            .sort((a, b) => b.year.localeCompare(a.year) || a.index - b.index);
 
-        // Dated events arrive sorted by date (newest first): group them by year
         const groups = [];
-        items.filter(item => !isUpcomingAgendaItem(item)).forEach(item => {
-            const year = (item.date || '').slice(0, 4);
+        sorted.forEach(({ item, year }) => {
             const last = groups[groups.length - 1];
             if (last && last.year === year) last.items.push(item);
             else groups.push({ year, items: [item] });
         });
 
-        container.innerHTML = (upcoming.length > 0 ? renderAgendaList(upcoming) : '') + groups.map(group => `
+        container.innerHTML = groups.map(group => `
                 <h2 class="agenda-year-heading">${escapeHtml(group.year)}</h2>${renderAgendaList(group.items)}`).join('');
     }
 

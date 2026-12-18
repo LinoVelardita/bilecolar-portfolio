@@ -2,7 +2,7 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {LinkIcon} from '@sanity/icons/Link'
 import {AgendaDateInput} from '../components/AgendaDateInput'
-import {formatAgendaDate, validateAgendaDate} from './agendaDate'
+import {formatAgendaDate, isUpcoming, validateAgendaDate, validateUpcomingYear} from './agendaDate'
 
 const toPlainText = (blocks = []) =>
   blocks
@@ -20,7 +20,7 @@ export const agendaItem = defineType({
       name: 'date',
       title: 'Data',
       description:
-        'Scrivi la data come GG/MM/AAAA (es. 13/11/2026), oppure UPCOMING se non è ancora fissata. Gli eventi con data vengono raggruppati per anno e ordinati automaticamente dal più recente (sul sito la data appare come GG/MM). Gli eventi UPCOMING compaiono in cima all’agenda, prima degli anni.',
+        'Scrivi la data come GG/MM/AAAA (es. 13/11/2026), oppure UPCOMING se non è ancora fissata. Gli eventi con data vengono raggruppati per anno e ordinati automaticamente dal più recente (sul sito la data appare come GG/MM). Per gli eventi UPCOMING scegli l’anno nel campo “Anno” qui sotto.',
       // Stored as "AAAA-MM-GG" or "upcoming" (see agendaDate.js), so it still sorts by date
       type: 'string',
       components: {input: AgendaDateInput},
@@ -28,6 +28,16 @@ export const agendaItem = defineType({
         rule.required().error('Inserisci la data dell’evento oppure UPCOMING'),
         rule.custom(validateAgendaDate),
       ],
+    }),
+    defineField({
+      name: 'upcomingYear',
+      title: 'Anno',
+      description:
+        'Sotto quale anno mostrare l’evento UPCOMING: compare in cima a quell’anno. Se l’anno non ha ancora altri eventi, viene aggiunto all’agenda.',
+      type: 'number',
+      // Only for UPCOMING events: dated events take the year from their date
+      hidden: ({parent}) => !isUpcoming(parent?.date),
+      validation: (rule) => rule.custom((year, context) => validateUpcomingYear(year, context.parent?.date)),
     }),
     defineField({
       name: 'dateLabel',
@@ -83,11 +93,12 @@ export const agendaItem = defineType({
     },
   ],
   preview: {
-    select: {text: 'text', date: 'date', dateLabel: 'dateLabel'},
-    prepare({text, date, dateLabel}) {
+    select: {text: 'text', date: 'date', dateLabel: 'dateLabel', upcomingYear: 'upcomingYear'},
+    prepare({text, date, dateLabel, upcomingYear}) {
+      const when = isUpcoming(date) ? `UPCOMING ${upcomingYear || '(anno da scegliere)'}` : formatAgendaDate(date)
       return {
         title: toPlainText(text) || 'Nuovo evento',
-        subtitle: [formatAgendaDate(date), dateLabel && `mostrata come “${dateLabel}”`]
+        subtitle: [when, dateLabel && `mostrata come “${dateLabel}”`]
           .filter(Boolean)
           .join(' · '),
       }
