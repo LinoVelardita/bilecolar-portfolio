@@ -1481,6 +1481,12 @@ body:not(.is-homepage) .section-headline {
         font-size: 1.1rem;
     }
 
+    /* Four works tabs: tighter spacing so they fit on phones, wrap on very narrow screens */
+    .works-header-nav {
+        gap: 0.75rem 0.9rem;
+        flex-wrap: wrap;
+    }
+
     .contact-form {
         padding: 1.4rem 1rem;
     }

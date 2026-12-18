@@ -3,7 +3,7 @@
 Pannello per modificare i contenuti di [www.bilecolar.com](https://www.bilecolar.com) senza toccare il codice.
 
 - **Progetto Sanity:** `1f99tgsv` · **dataset:** `production` (pubblico: il sito legge i contenuti pubblicati senza token)
-- **Contenuti gestiti:** Works (Acousmatic, A/V, Release), Agenda, Bio
+- **Contenuti gestiti:** Works (Acousmatic, A/V, Installations, Release), Agenda, Bio
 - Il sito (`js/sanity.js`) legge da Sanity. Se Sanity non risponde, mostra i contenuti di riserva già presenti nel codice.
 
 ## Sicurezza
@@ -46,7 +46,7 @@ Apri lo Studio (https://bilecolar.sanity.studio) ed entra con l'account con cui 
 Ogni modifica va salvata con **Pubblica** (in basso a destra); il sito si aggiorna entro circa un minuto.
 
 **Aggiungere un work**
-1. *Works* → scegli la sezione (*Acousmatic*, *A/V* o *Release*) → icona **+** (la sezione è già impostata).
+1. *Works* → scegli la sezione (*Acousmatic*, *A/V*, *Installations* o *Release*) → icona **+** (la sezione è già impostata).
 2. Compila *Titolo*, *Anno*, *Copertina*, *Descrizione*, *Link al lavoro*.
 3. Scheda *Credits*: Title, Author, Year, Duration (le righe vuote non compaiono). In *Altri credits* puoi aggiungere righe extra (es. "Audio specs" → "stereo").
 4. Scheda *Presented at*: una riga per ogni presentazione, nell'ordine in cui devono comparire.
