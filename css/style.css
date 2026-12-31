@@ -493,7 +493,8 @@ body:not(.is-homepage) .hamburger-btn span {
     transform: translateY(-9px) rotate(-45deg);
 }
 
-/* 7. SOCIAL CONTACT ICONS (Bottom-left, normal page element at bottom of page) */
+/* 7. SOCIAL CONTACT ICONS (Bottom-left: always in view on the homepage, at the end of
+   the page in the other sections) */
 .fixed-contacts {
     position: absolute;
     bottom: 2.5rem;
@@ -504,8 +505,8 @@ body:not(.is-homepage) .hamburger-btn span {
     gap: 1.4rem;
 }
 
-body:not(.is-homepage) .fixed-contacts {
-    position: absolute;
+body.is-homepage .fixed-contacts {
+    position: fixed;
 }
 
 body:not(.is-homepage) .fixed-contacts .social-icon-img {
@@ -696,6 +697,20 @@ body.overlay-open .hamburger-btn {
     flex-direction: column;
     justify-content: flex-end;
     padding-bottom: 6rem;
+}
+
+/* The homepage never scrolls. On phones 100vh is taller than the visible screen (it ignores
+   the browser bars), so the view is pinned to the screen instead of being given a height. */
+body.is-homepage {
+    min-height: 0;
+    overflow: hidden;
+}
+
+body.is-homepage #view-home.active-view {
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+    max-width: none;
 }
 
 /* 10. ABOUT PAGE */
