@@ -298,6 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const settings = await window.SanityClient.getHomepageSettings();
         if (settings && settings.videoUrl && bgVideo) {
             bgVideo.src = settings.videoUrl;
+            playBackgroundVideo();
         }
 
         // Fetch Bio
@@ -733,6 +734,28 @@ document.addEventListener('DOMContentLoaded', () => {
     /* --------------------------------------------------------------------------
        6. PRELOADER SCREEN (Vincenzo Pizzi Reference: Slit Reveal)
        -------------------------------------------------------------------------- */
+    // Starts the background video. In low power mode iPhones refuse to start any video
+    // until the visitor touches the page: the poster stays visible meanwhile, and the
+    // video starts at the first tap or key press. The <video> has no autoplay attribute
+    // on purpose: with it, iOS draws its own play button, which cannot be hidden.
+    const VIDEO_UNLOCK_EVENTS = ['touchend', 'click', 'keydown'];
+
+    function playBackgroundVideo(onBlocked) {
+        const p = bgVideo.play();
+        if (p === undefined) return;
+        p.then(() => {
+            VIDEO_UNLOCK_EVENTS.forEach(type => document.removeEventListener(type, unlockBackgroundVideo, true));
+        }).catch(err => {
+            if (err.name !== 'NotAllowedError') return;
+            VIDEO_UNLOCK_EVENTS.forEach(type => document.addEventListener(type, unlockBackgroundVideo, true));
+            if (onBlocked) onBlocked();
+        });
+    }
+
+    function unlockBackgroundVideo() {
+        playBackgroundVideo();
+    }
+
     function initPreloader() {
         const preloader = document.getElementById('preloader');
         const preloaderLine = document.getElementById('preloader-line');
@@ -766,17 +789,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (bgVideo) {
-            if (bgVideo.readyState >= 3) {
+            let isVideoCounted = false;
+            const onVideoReady = () => {
+                bgVideo.removeEventListener('canplay', onVideoReady);
+                bgVideo.removeEventListener('loadeddata', onVideoReady);
+                if (isVideoCounted) return;
+                isVideoCounted = true;
                 markAssetLoaded();
+            };
+            if (bgVideo.readyState >= 3) {
+                onVideoReady();
             } else {
-                const onVideoReady = () => {
-                    bgVideo.removeEventListener('canplay', onVideoReady);
-                    bgVideo.removeEventListener('loadeddata', onVideoReady);
-                    markAssetLoaded();
-                };
                 bgVideo.addEventListener('canplay', onVideoReady);
                 bgVideo.addEventListener('loadeddata', onVideoReady);
             }
+            // If the video is blocked there is nothing to wait for: the poster is shown
+            playBackgroundVideo(onVideoReady);
         } else {
             markAssetLoaded();
         }
@@ -832,8 +860,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (bgVideo) {
                     try {
                         bgVideo.currentTime = 0;
-                        const p = bgVideo.play();
-                        if (p !== undefined) p.catch(() => {});
+                        playBackgroundVideo();
                     } catch (e) {
                         console.warn("Video restart handled:", e);
                     }
