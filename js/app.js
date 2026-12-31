@@ -28,6 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('search-input');
     const searchResults = document.getElementById('search-results');
     const bgVideo = document.getElementById('bg-video');
+    const bgPoster = document.getElementById('bg-poster');
 
     function slugify(text) {
         return (text || '')
@@ -735,9 +736,10 @@ document.addEventListener('DOMContentLoaded', () => {
        6. PRELOADER SCREEN (Vincenzo Pizzi Reference: Slit Reveal)
        -------------------------------------------------------------------------- */
     // Starts the background video. In low power mode iPhones refuse to start any video
-    // until the visitor touches the page: the poster stays visible meanwhile, and the
-    // video starts at the first tap or key press. The <video> has no autoplay attribute
-    // on purpose: with it, iOS draws its own play button, which cannot be hidden.
+    // until the visitor touches the page: #bg-poster (the first frame) stays visible
+    // meanwhile, and the video starts at the first tap or key press. The <video> has no
+    // autoplay attribute on purpose: with it, iOS draws its own play button, which cannot
+    // be hidden. Its poster attribute is not used either: iOS drops it on currentTime = 0.
     const VIDEO_UNLOCK_EVENTS = ['touchend', 'click', 'keydown'];
 
     function playBackgroundVideo(onBlocked) {
@@ -756,6 +758,17 @@ document.addEventListener('DOMContentLoaded', () => {
         playBackgroundVideo();
     }
 
+    // Uncovers the video only once its frames are actually moving
+    function hidePosterWhenPlaying() {
+        if (bgVideo.paused || bgVideo.currentTime === 0) return;
+        bgVideo.removeEventListener('timeupdate', hidePosterWhenPlaying);
+        bgPoster.classList.add('is-hidden');
+    }
+
+    if (bgVideo && bgPoster) {
+        bgVideo.addEventListener('timeupdate', hidePosterWhenPlaying);
+    }
+
     function initPreloader() {
         const preloader = document.getElementById('preloader');
         const preloaderLine = document.getElementById('preloader-line');
@@ -763,8 +776,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const preloaderText = document.getElementById('preloader-text');
         if (!preloader) return;
 
-        // Assets to monitor: work covers and bio image
+        // Assets to monitor: first frame of the video, work covers and bio image
         const assetsToPreload = [
+            'asset/background_video/background_poster.jpg',
             'asset/pics/Brassage.jpg',
             'asset/pics/Sinestesia.jpg',
             'asset/pics/learning.png',
