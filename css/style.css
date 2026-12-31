@@ -392,6 +392,23 @@ body:not(.is-homepage) .hamburger-btn span {
     filter: brightness(var(--hover-brightness));
 }
 
+/* Current section: its menu item softly blinks like a light (aria-current is set in app.js) */
+.nav-link[aria-current],
+.overlay-nav-link[aria-current] {
+    animation: sectionLight 2s ease-in-out infinite;
+}
+
+@keyframes sectionLight {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 0.2em rgba(255, 255, 255, 0.9), 0 0 0.7em rgba(255, 255, 255, 0.9);
+    }
+    50% {
+        opacity: 0.3;
+        text-shadow: 0 0 0.2em rgba(255, 255, 255, 0), 0 0 0.7em rgba(255, 255, 255, 0);
+    }
+}
+
 .search-trigger-btn {
     display: flex;
     align-items: center;
@@ -603,9 +620,9 @@ body.overlay-open .hamburger-btn {
 
 .overlay-nav-link {
     font-size: 3.2rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
+    /* Same type style as the home navigation (.nav-link) */
+    font-weight: 500;
+    letter-spacing: 0.02em;
     color: var(--color-text-static);
     transition: transform var(--transition-fast), opacity var(--transition-fast), color var(--transition-fast);
 }
@@ -1529,5 +1546,14 @@ body:not(.is-homepage) .section-headline {
 
     .preloader-panel {
         transition: opacity 0.01ms !important;
+    }
+
+    /* No blinking: mark the current section with a static underline */
+    .nav-link[aria-current],
+    .overlay-nav-link[aria-current] {
+        animation: none !important;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.25em;
     }
 }

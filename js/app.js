@@ -57,6 +57,18 @@ document.addEventListener('DOMContentLoaded', () => {
     /* --------------------------------------------------------------------------
        1. ROUTING & NAVIGATION
        -------------------------------------------------------------------------- */
+    // Mark the menu items of the current section (desktop nav, mobile menu and Works menu).
+    // style.css makes them blink softly. The home page has no marked item.
+    function markCurrentSection(route, worksTab) {
+        document.querySelectorAll('.nav-link, .overlay-nav-link').forEach(link => {
+            const target = (link.getAttribute('href') || '').replace('#', '');
+            const isCurrent = route !== 'home' &&
+                (target === route || (!!worksTab && target === `works/${worksTab}`));
+            if (isCurrent) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
+        });
+    }
+
     function handleRouteChange() {
         const hash = window.location.hash.replace('#', '') || 'home';
         const parts = hash.split('/');
@@ -81,6 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 document.body.classList.remove('is-homepage');
                 AppState.currentSection = 'work-detail';
+                markCurrentSection('works', (work.section || '').toLowerCase());
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 return;
             }
@@ -112,6 +125,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetTab = (subRoute && validTabs.includes(subRoute.toLowerCase())) ? subRoute : 'acousmatic';
             switchWorksTab(targetTab);
         }
+
+        markCurrentSection(mainRoute, mainRoute === 'works' ? AppState.currentWorksTab.toLowerCase() : '');
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }

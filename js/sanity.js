@@ -149,7 +149,7 @@ art-making is becoming akin to an imitation game that stifles the development of
                 duration: "7’45’’",
                 audioSpecs: "stereo",
                 description: "Record collection released in collaboration with the sound research centre Tempo Reale. A catalogue of works for tape, live electronics, and acousmatic environments.",
-                link: "https://bandcamp.com/bilecolar",
+                link: "https://bilecolar.bandcamp.com/",
                 coverUrl: "asset/pics/Tempo_Reale_Collection.jpg",
                 credits: [
                     { label: "Title", value: "Tempo Reale Collection" },
