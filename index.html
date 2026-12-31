@@ -27,10 +27,11 @@
 
     <!-- 1. BACKGROUND VIDEO -->
     <div class="bg-video-container">
-        <video class="bg-video" id="bg-video" muted loop playsinline preload="auto"
-            poster="asset/background_video/background_poster.jpg">
+        <video class="bg-video" id="bg-video" muted loop playsinline preload="auto">
             <source src="asset/background_video/background_lp.mp4" type="video/mp4">
         </video>
+        <!-- First frame of the video: covers it until it is really playing -->
+        <img class="bg-poster" id="bg-poster" src="asset/background_video/background_poster.jpg" alt="">
         <div class="bg-overlay"></div>
     </div>
 

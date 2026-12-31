@@ -258,6 +258,25 @@ button {
     transition: opacity 0.5s ease;
 }
 
+/* First frame shown over the video until it plays. Opaque, so a black video never shows
+   through: the 0.9 is the opacity of .bg-video on the black container. */
+.bg-poster {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(calc(var(--video-brightness) * 0.9));
+    transition: opacity 0.4s ease, visibility 0.4s;
+    pointer-events: none;
+}
+
+.bg-poster.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
 .bg-overlay {
     position: fixed;
     top: 0;
@@ -474,7 +493,8 @@ body:not(.is-homepage) .hamburger-btn span {
     transform: translateY(-9px) rotate(-45deg);
 }
 
-/* 7. SOCIAL CONTACT ICONS (Bottom-left, normal page element at bottom of page) */
+/* 7. SOCIAL CONTACT ICONS (Bottom-left: always in view on the homepage, at the end of
+   the page in the other sections) */
 .fixed-contacts {
     position: absolute;
     bottom: 2.5rem;
@@ -485,8 +505,8 @@ body:not(.is-homepage) .hamburger-btn span {
     gap: 1.4rem;
 }
 
-body:not(.is-homepage) .fixed-contacts {
-    position: absolute;
+body.is-homepage .fixed-contacts {
+    position: fixed;
 }
 
 body:not(.is-homepage) .fixed-contacts .social-icon-img {
@@ -677,6 +697,20 @@ body.overlay-open .hamburger-btn {
     flex-direction: column;
     justify-content: flex-end;
     padding-bottom: 6rem;
+}
+
+/* The homepage never scrolls. On phones 100vh is taller than the visible screen (it ignores
+   the browser bars), so the view is pinned to the screen instead of being given a height. */
+body.is-homepage {
+    min-height: 0;
+    overflow: hidden;
+}
+
+body.is-homepage #view-home.active-view {
+    position: fixed;
+    inset: 0;
+    min-height: 0;
+    max-width: none;
 }
 
 /* 10. ABOUT PAGE */
